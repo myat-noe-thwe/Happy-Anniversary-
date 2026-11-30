@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary - Pure Love</title>
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="success-page">
+
+    <div class="envelope-stage">
+        <div class="envlope-wrapper">
+            <div id="envelope" class="close">
+                <div class="front flap"></div>
+                <div class="front pocket"></div>
+                <div class="letter">
+                    <div class="letter-header">To:ကိုကို</div>
+                    <div class="letter-body">
+                        <p>Happy Anniversary ပါရှင့်! ♥</p>
+                        <p> အချိန်တွေကုန်တာမြန်လို့ဘာပြောရမလဲမသိပါဘူး တကယ်တော့ ဒီလောက်မြဲမယ်တောင်မထင်ထားခဲ့ဘူး စိတ်ရူးပေါက်ပြီးပြတ်မယ်ပြောတိုင်း ဆွဲထားခဲ့တဲ့ကိုကို့ကို ကျေးဇူးတင်ရမှာပါပဲ။ </p>
+                        <p> ရန်ဖြစ်တယ်လို့ပြောပေမယ့် ရှင်ကဘာမှမပြောတော့ တဖက်သတ်ရန်ဖြစ်နေရသလိုပဲ ရန်ဖြစ်တယ်လို့တောင်မခံစားမိဘူး။ အများကြီးအလျော့ပေးခဲ့တာကိုလည်းသိပါတယ်။ စိတ်မရှည်တဲ့ကိုကိုက ဘေဘီ့ကိုဆိုအများကြီးစိတ်ရှည်ပေးခဲ့တာ။ နောက်လည်းပိုစိတ်ရှည်ပေးပြီး အလိုလိုက်ပေးပါဦးရှင့်။</p>
+                        <p> ဘဝမှာပထမဆုံးအကြိမ်ချစ်တယ်လို့ခံစားမိပြီး တကယ်လည်းချစ်တယ်လို့ ထုတ်ပြောဖူးတဲ့အမျိုးသားပါပဲကိုကိုက။ ဗိုင်းကောင်းကျောက်ဖိလေးရထားတာနော် တန်ဖိုးထားလိုက်။ ရှေ့လတွေတော့ကိုကိုမချော့တတ်ဘူးဆိုတာမကြားချင်ဘူးရှင့် ကြားရရင် ပိုကောက်ခံရမယ်မှတ်ပါ။ နောင်နှစ်တွေအများကြီးမှာလည်း ဒီလိုပဲ ချစ်ခြင်းမေတ္တာတွေနဲ့ အတူတူ ဆက်လျှောက်သွားကြရအောင်နော်။ အများကြီးချစ်တယ်ကိုကို အာဘွား။ ♥</p>
+                        <p class="letter-sign">From: ရှင့်ဘေဘီပူတူးအူကြူကြူးဂျစ်တစ်တစ်ဇီးကွက်ပိစိလေး</p>
+                    </div>
+                </div>
+                <div class="hearts">
+                    <div class="heart a1"></div>
+                    <div class="heart a2"></div>
+                    <div class="heart a3"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reset">
+            <button type="button" id="open">Open</button>
+            <button type="button" id="reset">Close</button>
+        </div>
+        <div class="next-page-wrap">
+            <a href="BucketList.html" class="next-page-btn">Bucket List →</a>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 150,
+                    spread: 90,
+                    origin: { y: 0.5 },
+                    colors: ['#12264B', '#1c386e', '#537ec5', '#ffffff']
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const envelopeStage = document.querySelector('.envelope-stage');
+            const envelope = document.getElementById('envelope');
+            const btnOpen = document.getElementById('open');
+            const btnReset = document.getElementById('reset');
+
+            function openEnvelope() {
+                if (!envelope) return;
+                envelope.classList.add('open');
+                envelope.classList.remove('close');
+                if (envelopeStage) {
+                    envelopeStage.classList.add('is-open');
+                }
+
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 70,
+                        spread: 65,
+                        origin: { y: 0.6 },
+                        colors: ['#12264B', '#1c386e', '#537ec5']
+                    });
+                }
+            }
+
+            function closeEnvelope() {
+                if (!envelope) return;
+                envelope.classList.add('close');
+                envelope.classList.remove('open');
+                if (envelopeStage) {
+                    envelopeStage.classList.remove('is-open');
+                }
+            }
+
+            if (envelope) {
+                envelope.addEventListener('click', (e) => {
+                    if (e.target.closest('.letter')) return;
+
+                    if (envelope.classList.contains('open')) {
+                        closeEnvelope();
+                    } else {
+                        openEnvelope();
+                    }
+                });
+            }
+
+            if (btnOpen) {
+                btnOpen.addEventListener('click', openEnvelope);
+            }
+
+            if (btnReset) {
+                btnReset.addEventListener('click', closeEnvelope);
+            }
+        });
+    </script>
+</body>
+</html>

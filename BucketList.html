@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Things We Want To Do Together</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bucket-page">
+
+    <div class="bucket-header">
+        <h1>Bucket List လုပ်ထားတယ်</h1>
+        <p>မဖြစ်မနေ လုပ်ကြည့်ရမှာတွေကို</p>
+    </div>
+
+    <div class="photo-grid">
+        <!-- Card 1 -->
+        <div class="photo-card">
+            <img src="TravelCat.jpg" alt="Trip together">
+            <div class="photo-caption">
+                <h3>ခရီးတွေ အတူထွက်မယ်</h3>
+                <p>နေရာအသစ်တွေကို နှစ်ယောက်အတူ လျှောက်လည်ပြီး အမှတ်တရတွေ စုကြမယ်။ ရစလေးကိုကားမောင်းခိုင်းမယ် ကျမကဘေးမှာအိပ်ဖို့။</p>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="photo-card">
+            <img src="SunsetCat.jpg" alt="Sunset view">
+            <div class="photo-caption">
+                <h3>ညနေခင်း နေဝင်ချိန် ကြည့်မယ်</h3>
+                <p>အေးအေးဆေးဆေးထိုင်ပြီး ဒီတိုင်းထိုင်ကြည့်ချင်တာ ဂျိုဂျိုးကိုပါခေါ်ထားမယ် အဲ့အခါကျ။ လသာဆောင်ပါတဲ့ ၂ ထပ်အိမ်ဆောက်ပေး။</p>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="photo-card">
+            <img src="CookingCat.jpg" alt="Cook together">
+            <div class="photo-caption">
+                <h3>အစားအစာတွေ အတူတူချက်စားမယ်</h3>
+                <p>အတူတူဆိုတာ မဖြစ်လို့သာထည့်ထားတာ ကျမတော့မချက်နိုင်ပေါင်။ ရှင်ကချက် ကျမကစားမယ်လေ မကောင်းဘူးလား။</p>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="photo-card">
+            <img src="SelfieCat.jpg" alt="Memories together">
+            <div class="photo-caption">
+                <h3>ဓာတ်ပုံတွေ အများကြီး ရိုက်မယ်</h3>
+                <p>မရိုက်ချင်လည်းရိုက်ရမယ် ပြီးရင် album နဲ့သိမ်းထားမယ်။ ကြီးလာရင်ပုံတွေပြန်ကြည့်ပြီး ပြောလို့ရအောင် အမှတ်တရတွေချန်ခဲ့ချင်တာ။</p>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="photo-card">
+            <img src="MovieCat.jpg" alt="Talk together">
+            <div class="photo-caption">
+                <h3>Running Man ကြည့်မယ်</h3>
+                <p>ရုပ်ရှင်တွေလည်းပါသေးတယ် ကာတွန်းကားရောပဲ ညနေအားတိုင်းအချိန်တွေဆို ကြည့်ကြမယ်။</p>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="photo-card">
+            <img src="StarCat.jpg" alt="Stargazing together">
+            <div class="photo-caption">
+                <h3>ကြယ်တွေ အတူကြည့်ကြမယ်</h3>
+                <p>နေဝင်တာကြည့်ပြီး ကြယ်လည်းကြည့်ရဦးမယ် ညဘက်ဆိုအေးအေးလူလူ ကြယ်ကြည့်ပြီး စကားပြောကြတာပေါ့။ ကျမပဲပြောဖြစ်မယ့်ပုံ ရှင်ကအမြဲနားထောင်။</p>
+            </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="photo-card">
+            <img src="LoveCat.png" alt="Stargazing together">
+            <div class="photo-caption">
+                <h3>အမြဲတမ်းတူတူရှိသွားကြမယ်</h3>
+                <p>စိတ်တိုတာတွေ သဘောထားမတိုက်ဆိုင်တာတွေရှိလည်းပဲ တူတူဖြေရှင်းကြမယ် သူစိမ်းတွေမှမဟုတ်တာလေနော်။</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bucket-actions" style="gap: 12px;">
+        <a href="Page.html" class="final-nav-secondary">← Back to Letter</a>
+        <a href="FinalPage.html" class="bucket-nav-btn">Final Page →</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.photo-card');
+            cards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Chapter - Together Always</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="final-page">
+
+    <div class="final-wrapper">
+        <span class="final-badge">Final Question</span>
+
+        <div class="final-question-box" id="questionSection">
+            <h1>နောင်နှစ်ပေါင်းများစွာလည်း<br>အတူတူဆက်ရှိနေပေးဦးမှာပဲမဟုတ်လား?</h1>
+            <p>ပျော်စရာနေ့ရက်တွေပဲဖြစ်ဖြစ်၊ ခက်ခဲတဲ့နေ့ရက်တွေပဲဖြစ်ဖြစ် အတူတူ ရင်ဆိုင်သွားကြမယ်နော်။ တခုခုဆိုထုတ်ပြောကြမယ်။ အနာဂတ်အတွက်ပိုကြိုးစားကြမယ်။ ဂျပန်စာမြန်မြန်သင်ပြီး နောက်နှစ်ထဲရောက်လာရင်တော့ အကောင်းဆုံးပဲ စောင့်နေပါတယ်ရှင့်။ ရေခဲတုံးအရည်ပျော်တာကို လူကိုယ်တိုင်မြင်ချင်သေးလို့ ဖြေပေးပါဦး။</p>
+        </div>
+
+        <div class="final-hint" id="finalHint"></div>
+
+        <div class="choice-arena" id="choiceArena">
+            <button type="button" class="btn-yes" id="yesBtn">Yes, Always!</button>
+            <button type="button" class="btn-no" id="noBtn">No</button>
+        </div>
+
+        <div class="final-reveal" id="finalReveal">
+            <h2>Official: Forever Together!</h2>
+            <p>
+                ဒီနေ့အထိ အတူရှိပေးခဲ့တဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။<br>
+                နောက်ထပ် နှစ်ပတ်လည်ပေါင်းများစွာကိုလည်း ဘေဘီတို့နှစ်ယောက်ရဲ့ အမှတ်တရလှလှလေးတွေနဲ့ ထပ်ပြီး ဖြတ်သန်းသွားကြမယ်နော်။ ချစ်တယ်ကိုကို။
+            </p>
+            <div class="final-nav-group">
+                <a href="BucketList.html" class="final-nav-secondary">← Bucket List</a>
+                <a href="Home.html" class="next-page-btn">Back to Start</a>
+            </div>
+        </div>
+
+        <div class="final-nav-group" id="bottomNav">
+            <a href="BucketList.html" class="final-nav-secondary">← Back to Bucket List</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const arena = document.getElementById('choiceArena');
+            const hintEl = document.getElementById('finalHint');
+            const revealEl = document.getElementById('finalReveal');
+            const bottomNav = document.getElementById('bottomNav');
+
+            const teaseMessages = [
+                'နှိပ်ရဲသေးတယ်နော်...',
+                'ကိုအောင်မျိုးမြတ်!!!',
+                'ဆက်ိနှိပ်နေတာကိုပဲ အံ့သြနေပြီ',
+                'မြန်မြန်သွားနှိပ် Yes ကို'
+            ];
+            let teaseIndex = 0;
+
+            function dodgeNoButton() {
+                const arenaRect = arena.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+
+                const maxX = Math.max(0, arenaRect.width - btnRect.width - 10);
+                const maxY = Math.max(0, arenaRect.height - btnRect.height - 10);
+
+                const randomX = Math.random() * maxX - maxX / 2;
+                const randomY = Math.random() * maxY - maxY / 2;
+
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                hintEl.textContent = teaseMessages[teaseIndex % teaseMessages.length];
+                teaseIndex++;
+            }
+
+            noBtn.addEventListener('mouseenter', dodgeNoButton);
+            noBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                dodgeNoButton();
+            });
+
+            yesBtn.addEventListener('click', () => {
+                arena.style.display = 'none';
+                bottomNav.style.display = 'none';
+                hintEl.textContent = '';
+                revealEl.classList.add('show');
+
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 90,
+                        spread: 75,
+                        origin: { y: 0.6 },
+                        colors: ['#12264B', '#0d47a1', '#1c386e', '#537ec5']
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

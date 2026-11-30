@@ -1,0 +1,1247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #12264B;
+    overflow: hidden;
+}
+
+/* =========================================
+   1. HOME PAGE (MUSIC PLAYER & KEYPAD)
+   ========================================= */
+.container {
+    width: 100%;
+    max-width: 950px;
+    background: transparent;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 20px 0;
+    }
+
+    body.success-page {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .container {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+.left-section {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.header-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header-title h1 {
+    font-size: 2.4rem;
+    color: #12264B;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.header-title p {
+    font-size: 0.85rem;
+    color: rgba(18, 38, 75, 0.7);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.vinyl-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 15px 0 25px 0;
+}
+
+.vinyl-record {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #ffffff 20%, #12264B 21%, #0b1830 50%, #12264B 65%, #ffffff 66%);
+    border-radius: 50%;
+    border: 3px solid #12264B;
+    box-shadow: 0 10px 25px rgba(18, 38, 75, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: spin 12s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-record.playing {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.vinyl-center {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #12264B;
+    background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=400&auto=format&fit=crop');
+}
+
+.vinyl-center-hole {
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid #12264B;
+}
+
+.tonearm {
+    position: absolute;
+    top: -10px;
+    right: 0px;
+    width: 60px;
+    height: 100px;
+    pointer-events: none;
+    transform-origin: top right;
+    transform: rotate(-30deg);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.tonearm.playing {
+    transform: rotate(0deg);
+}
+
+.tonearm-stick {
+    width: 4px;
+    height: 80px;
+    background: #12264B;
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    border-radius: 3px;
+}
+
+.tonearm-head {
+    width: 16px;
+    height: 24px;
+    background: #12264B;
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+    border-radius: 3px;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-music {
+    background: #12264B;
+    color: #ffffff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(18, 38, 75, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-music:hover {
+    transform: scale(1.08);
+    background: #1c386e;
+}
+
+.music-info {
+    font-size: 0.85rem;
+    color: rgba(18, 38, 75, 0.7);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.music-notes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.note {
+    position: absolute;
+    color: #12264B;
+    font-size: 16px;
+    opacity: 0;
+}
+
+.lyrics-container {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid #12264B;
+    border-radius: 12px;
+    max-width: 280px;
+    width: 100%;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    height: 50px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#lyricText {
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-style: italic;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #12264B;
+    position: absolute;
+    width: 100%;
+    animation: none;
+}
+
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lyric-animate {
+    animation: slideUpFade 0.4s ease-out forwards;
+}
+
+.note.animate {
+    animation: floatNote 2s ease-out forwards;
+}
+
+@keyframes floatNote {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-60px) rotate(20deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.right-section {
+    flex: 1.2;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #12264B;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.display-screen {
+    width: 100%;
+    max-width: 280px;
+    height: 55px;
+    background: transparent;
+    border: 2px solid #12264B;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    padding: 0 15px;
+}
+
+.display-text {
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: #12264B;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.display-placeholder {
+    color: rgba(18, 38, 75, 0.4);
+    font-size: 0.85rem;
+    letter-spacing: normal;
+    font-weight: 400;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.key-btn {
+    background: #ffffff;
+    border: 2px solid #12264B;
+    height: 65px;
+    width: 65px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    margin: 0 auto;
+}
+
+.key-btn:hover {
+    background: #12264B;
+    transform: translateY(-2px);
+}
+
+.key-btn:hover .key-num,
+.key-btn:hover .key-sub {
+    color: #ffffff !important;
+}
+
+.key-num {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #12264B;
+    line-height: 1;
+}
+
+.key-sub {
+    font-size: 0.6rem;
+    color: rgba(18, 38, 75, 0.6);
+    margin-top: 2px;
+    letter-spacing: 1px;
+}
+
+.key-btn.enter-btn {
+    background: #12264B;
+    border-color: #12264B;
+}
+
+.key-btn.enter-btn .key-num {
+    color: #ffffff;
+}
+
+.key-btn.enter-btn:hover {
+    background: #1c386e;
+}
+
+/* =========================================
+   2. ERROR MODAL (HOME PAGE)
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 100;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: #ffffff;
+    border: 3px solid #12264B;
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 15px 35px rgba(18, 38, 75, 0.15);
+}
+
+.btn-close {
+    background: #12264B;
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-close:hover {
+    background: #1c386e;
+    transform: scale(1.05);
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* =========================================
+   3. ENVELOPE PAGE (Page.html)
+   ========================================= */
+body.success-page {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #ffffff;
+    background-image: url('FlowerPage1.png');
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+.envelope-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+}
+
+.envlope-wrapper {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#envelope {
+    position: relative;
+    width: 400px;
+    height: 250px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background-color: #12264B;
+    box-shadow: 0 14px 36px rgba(18, 38, 75, 0.3);
+    cursor: pointer;
+}
+
+.front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 3;
+}
+
+.flap {
+    border-left: 200px solid transparent;
+    border-right: 200px solid transparent;
+    border-bottom: 115px solid transparent;
+    border-top: 138px solid #12264B;
+    transform-origin: top;
+    pointer-events: none;
+}
+
+.pocket {
+    border-left: 200px solid #1c386e;
+    border-right: 200px solid #1c386e;
+    border-bottom: 125px solid #0d47a1;
+    border-top: 125px solid transparent;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.letter {
+    position: relative;
+    background-color: #ffffff;
+    border: 2px solid #12264B;
+    width: 92%;
+    margin-left: auto;
+    margin-right: auto;
+    height: 210px;
+    top: 8px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(18, 38, 75, 0.25);
+    color: #12264B;
+    padding: 16px 20px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.letter-header {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0d47a1;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid rgba(18, 38, 75, 0.2);
+}
+
+.letter-body p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 12px;
+    color: #12264B;
+    font-weight: 500;
+}
+
+.letter-body p.letter-sign {
+    text-align: right;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: #0d47a1;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+    transition: transform 0.4s ease, z-index 0.6s;
+    z-index: 1;
+}
+
+.close .flap {
+    transform: rotateX(0deg);
+    transition: transform 0.4s 0.6s ease, z-index 1s;
+    z-index: 5;
+}
+
+.close .letter {
+    transform: translateY(0px) scale(1);
+    height: 210px;
+    overflow: hidden;
+    transition: transform 0.4s ease, height 0.4s ease, z-index 1s;
+    z-index: 1;
+}
+
+.open .letter {
+    transform: translateY(-50px) scale(1.22);
+    height: 310px;
+    overflow-y: auto;
+    transition: transform 0.5s 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s 0.45s ease, z-index 0.4s 0.45s;
+    z-index: 4;
+}
+
+.hearts {
+    position: absolute;
+    top: 90px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    bottom: 0;
+    right: 10%;
+    pointer-events: none;
+}
+
+.heart:before,
+.heart:after {
+    position: absolute;
+    content: "";
+    left: 50px;
+    top: 0;
+    width: 50px;
+    height: 80px;
+    background: #0d47a1;
+    border-radius: 50px 50px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+    pointer-events: none;
+}
+
+.heart:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.close .heart {
+    opacity: 0;
+    animation: none;
+}
+
+.a1 {
+    left: 20%;
+    transform: scale(0.6);
+    opacity: 1;
+    animation: slideUp 4s linear 1 forwards, sideSway 2s ease-in-out 4 alternate;
+    animation-delay: 0.7s;
+}
+
+.a2 {
+    left: 55%;
+    transform: scale(1);
+    opacity: 1;
+    animation: slideUp 5s linear 1 forwards, sideSway 4s ease-in-out 2 alternate;
+    animation-delay: 0.7s;
+}
+
+.a3 {
+    left: 10%;
+    transform: scale(0.8);
+    opacity: 1;
+    animation: slideUp 7s linear 1 forwards, sideSway 2s ease-in-out 6 alternate;
+    animation-delay: 0.7s;
+}
+
+@keyframes slideUp {
+    0% { top: 0; }
+    100% { top: -600px; }
+}
+
+@keyframes sideSway {
+    0% { margin-left: 0px; }
+    100% { margin-left: 50px; }
+}
+
+/* =========================================
+   4. ENVELOPE & NEXT PAGE BUTTONS
+   ========================================= */
+.reset,
+.next-page-wrap {
+    text-align: center;
+    z-index: 5;
+    transform: translateY(0);
+    transition: transform 0.5s 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reset {
+    margin-top: 18px;
+}
+
+.next-page-wrap {
+    margin-top: 8px;
+}
+
+.envelope-stage.is-open .reset,
+.envelope-stage.is-open .next-page-wrap {
+    transform: translateY(105px);
+    transition: transform 0.5s 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reset button {
+    font-weight: 700;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+    border: solid 2px #12264B;
+    border-radius: 20px;
+    color: #12264B;
+    display: inline-block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin: 5px;
+    padding: 10px 24px;
+    cursor: pointer;
+}
+
+.reset button:hover {
+    background-color: #12264B;
+    color: #ffffff;
+}
+
+.next-page-btn {
+    font-weight: 700;
+    transition: all 0.2s ease;
+    background-color: #0d47a1;
+    border: solid 2px #0d47a1;
+    border-radius: 20px;
+    color: #ffffff;
+    display: inline-block;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin: 4px;
+    padding: 9px 24px;
+    cursor: pointer;
+}
+
+.next-page-btn:hover {
+    background-color: #ffffff;
+    color: #0d47a1;
+}
+
+/* =========================================
+   5. BUCKET LIST HORIZONTAL PHOTO CAROUSEL
+   ========================================= */
+body.bucket-page {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+    background: rgb(195, 229, 253);
+    color: #12264B;
+}
+
+.bucket-header {
+    text-align: center;
+    max-width: 640px;
+    margin-bottom: 24px;
+}
+
+.bucket-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #12264B;
+    margin-bottom: 8px;
+}
+
+.bucket-header p {
+    font-size: 0.95rem;
+    color: rgba(18, 38, 75, 0.75);
+    line-height: 1.5;
+}
+
+.photo-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 20px;
+    width: 100%;
+    max-width: 960px;
+    padding: 12px 6px 18px 6px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+}
+
+.photo-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.photo-grid::-webkit-scrollbar-track {
+    background: rgba(18, 38, 75, 0.08);
+    border-radius: 10px;
+}
+
+.photo-grid::-webkit-scrollbar-thumb {
+    background: #12264B;
+    border-radius: 10px;
+}
+
+.photo-grid::-webkit-scrollbar-thumb:hover {
+    background: #0d47a1;
+}
+
+.photo-card {
+    position: relative;
+    flex: 0 0 215px;
+    width: 215px;
+    background: #ffffff;
+    border: 2.5px solid #12264B;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(18, 38, 75, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(18, 38, 75, 0.2);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.04);
+}
+
+.photo-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(18, 38, 75, 0.92);
+    color: #ffffff;
+    padding: 16px 14px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.photo-card:hover .photo-caption,
+.photo-card.active .photo-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.photo-caption h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #ffffff;
+}
+
+.photo-caption p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.bucket-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.bucket-nav-btn {
+    text-decoration: none;
+    color: #ffffff;
+    background: #0d47a1;
+    border: 2px solid #0d47a1;
+    padding: 10px 26px;
+    border-radius: 22px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.bucket-nav-btn:hover {
+    background: #ffffff;
+    color: #0d47a1;
+}
+
+/* =========================================
+   6. INTERACTIVE FINAL PAGE (Final.html)
+   ========================================= */
+body.final-page {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+    background-color: #ffffff;
+    color: #12264B;
+}
+
+.final-wrapper {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.final-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0d47a1;
+    border: 1.5px solid #12264B;
+    border-radius: 20px;
+    padding: 5px 16px;
+}
+
+.final-question-box h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #12264B;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.final-question-box p {
+    font-size: 0.95rem;
+    color: rgba(18, 38, 75, 0.78);
+    line-height: 1.6;
+}
+
+.final-hint {
+    min-height: 24px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0d47a1;
+}
+
+.choice-arena {
+    position: relative;
+    width: 100%;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.btn-yes {
+    background-color: #0d47a1;
+    color: #ffffff;
+    border: 2px solid #0d47a1;
+    border-radius: 25px;
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.btn-yes:hover {
+    background-color: #12264B;
+    border-color: #12264B;
+    transform: scale(1.05);
+}
+
+.btn-no {
+    background-color: #ffffff;
+    color: #12264B;
+    border: 2px solid #12264B;
+    border-radius: 25px;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    z-index: 2;
+}
+
+.final-reveal {
+    display: none;
+    width: 100%;
+    border: 2.5px solid #12264B;
+    border-radius: 20px;
+    padding: 28px 24px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 30px rgba(18, 38, 75, 0.12);
+    animation: slideUpFade 0.45s ease-out forwards;
+}
+
+.final-reveal.show {
+    display: block;
+}
+
+.final-reveal h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0d47a1;
+    margin-bottom: 12px;
+}
+
+.final-reveal p {
+    font-size: 0.96rem;
+    color: #12264B;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.final-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.final-nav-secondary {
+    text-decoration: none;
+    background-color: #ffffff;
+    color: #12264B;
+    border: 2px solid #12264B;
+    border-radius: 22px;
+    padding: 9px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.final-nav-secondary:hover {
+    background-color: #12264B;
+    color: #ffffff;
+}
+
+/* =========================================
+   7. FULL SITE RESPONSIVE (IPAD & ALL PAGES)
+   ========================================= */
+
+/* iPad Portrait & Tablets (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+    body:not(.bucket-page):not(.final-page):not(.success-page) {
+        min-height: 100dvh;
+        padding: 24px 20px;
+    }
+
+    .keypad,
+    .passcode-pad,
+    .pin-grid {
+        gap: 14px;
+    }
+
+    .keypad button,
+    .key-btn,
+    .pin-btn,
+    .numpad button {
+        width: 68px;
+        height: 68px;
+        font-size: 1.35rem;
+        touch-action: manipulation;
+    }
+
+    .lyrics-box,
+    .lyrics-container,
+    .song-lyrics {
+        max-width: 620px;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        padding: 16px 20px;
+    }
+
+    body.success-page {
+        background-size: contain;
+        background-position: center center;
+    }
+
+    .envelope-wrapper,
+    .envelope-box,
+    .letter-container {
+        max-width: 640px;
+        padding: 16px;
+    }
+
+    .letter-content,
+    .letter-paper,
+    .message-box {
+        font-size: 1.05rem;
+        line-height: 1.85;
+        max-height: 55dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.bucket-page {
+        padding: 32px 28px;
+    }
+
+    .bucket-header h1 {
+        font-size: 2.15rem;
+    }
+
+    .bucket-header p {
+        font-size: 1rem;
+    }
+
+    .photo-grid {
+        max-width: 100%;
+        gap: 22px;
+        padding: 12px 10px 22px 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .photo-card {
+        flex: 0 0 245px;
+        width: 245px;
+        touch-action: manipulation;
+    }
+
+    .photo-caption {
+        padding: 16px;
+    }
+
+    .photo-caption h3 {
+        font-size: 1.02rem;
+    }
+
+    .photo-caption p {
+        font-size: 0.88rem;
+    }
+
+    .final-wrapper {
+        max-width: 620px;
+        padding: 0 16px;
+    }
+
+    .final-question-box h1 {
+        font-size: 2.1rem;
+    }
+
+    .choice-arena {
+        min-height: 145px;
+    }
+
+    .btn-yes,
+    .btn-no {
+        padding: 13px 34px;
+        font-size: 1.05rem;
+        touch-action: manipulation;
+    }
+}
+
+/* iPad Landscape & Larger Tablets (1025px - 1366px) */
+@media (max-width: 1366px) and (min-width: 1025px) {
+    body.success-page {
+        background-size: contain;
+        background-position: center center;
+    }
+
+    .photo-grid {
+        max-width: 1120px;
+        gap: 24px;
+    }
+
+    .photo-card {
+        flex: 0 0 250px;
+        width: 250px;
+    }
+
+    .final-wrapper {
+        max-width: 640px;
+    }
+}
+
+/* Smaller Screens / Phones (under 768px) */
+@media (max-width: 767px) {
+    body:not(.bucket-page):not(.final-page):not(.success-page) {
+        padding: 18px 14px;
+    }
+
+    .keypad button,
+    .key-btn,
+    .pin-btn,
+    .numpad button {
+        width: 56px;
+        height: 56px;
+        font-size: 1.15rem;
+    }
+
+    body.success-page {
+        background-size: contain;
+        background-position: center center;
+    }
+
+    #envelope {
+        width: 320px;
+        height: 200px;
+    }
+
+    .flap {
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-bottom: 92px solid transparent;
+        border-top: 110px solid #12264B;
+    }
+
+    .pocket {
+        border-left: 160px solid #1c386e;
+        border-right: 160px solid #1c386e;
+        border-bottom: 100px solid #0d47a1;
+        border-top: 100px solid transparent;
+    }
+
+    body.bucket-page {
+        padding: 24px 14px;
+    }
+
+    .bucket-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .bucket-header p {
+        font-size: 0.88rem;
+    }
+
+    .photo-card {
+        flex: 0 0 190px;
+        width: 190px;
+    }
+
+    .final-question-box h1 {
+        font-size: 1.55rem;
+    }
+
+    .choice-arena {
+        min-height: 130px;
+        gap: 12px;
+    }
+}
