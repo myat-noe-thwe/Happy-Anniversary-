@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary</title>
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="background-image: url(Home.jpg); background-size: 1550px 700px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;">
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- LEFT SECTION: MUSIC PLAYER & VINYL -->
+        <section class="left-section">
+            <div class="header-title">
+                <h1>Happy Anniversary</h1>
+                <p>Welcome to our sweet memory box</p>
+            </div>
+
+            <div class="vinyl-container">
+                <div class="tonearm" id="tonearm">
+                    <div class="tonearm-stick"></div>
+                    <div class="tonearm-head"></div>
+                </div>
+                <div class="vinyl-record" id="vinylRecord">
+                    <div class="vinyl-center">
+                        <div class="vinyl-center-hole"></div>
+                    </div>
+                </div>
+                <div class="music-notes" id="musicNotes"></div>
+            </div>
+
+            <!-- Custom Audio Element -->
+            <audio id="myAudio" loop>
+                <source src="Music.m4a" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
+            <!-- lyric Display -->
+            <div class="lyrics-container" id="lyricsContainer">
+                <p id="lyricText">🎵</p>
+            </div>
+
+            <div class="music-controls">
+                <button class="btn-music" id="playBtn" title="Play / Pause Music">
+                    <span id="playIcon">▶</span>
+                </button>
+            </div>
+            <div class="music-info">
+                <span id="musicStatus">Click Play to start music 🎵</span>
+            </div>
+        </section>
+
+        <!-- RIGHT SECTION: TELEPHONE DIAL PAD -->
+        <section class="right-section">
+            <h3 class="section-subtitle">Please enter the Anniversary Date</h3>
+            
+            <!-- Keypad Display -->
+            <div class="display-screen" id="displayScreen">
+                <div class="display-text" id="displayText">
+                    <span class="display-placeholder">DDMMYYYY (e.g. 12042023)</span>
+                </div>
+            </div>
+
+            <!-- Keypad Grid -->
+            <div class="keypad-grid">
+                <button class="key-btn" data-key="1"><span class="key-num">1</span><span class="key-sub">&nbsp;</span></button>
+                <button class="key-btn" data-key="2"><span class="key-num">2</span><span class="key-sub">ABC</span></button>
+                <button class="key-btn" data-key="3"><span class="key-num">3</span><span class="key-sub">DEF</span></button>
+                <button class="key-btn" data-key="4"><span class="key-num">4</span><span class="key-sub">GHI</span></button>
+                <button class="key-btn" data-key="5"><span class="key-num">5</span><span class="key-sub">JKL</span></button>
+                <button class="key-btn" data-key="6"><span class="key-num">6</span><span class="key-sub">MNO</span></button>
+                <button class="key-btn" data-key="7"><span class="key-num">7</span><span class="key-sub">PQRS</span></button>
+                <button class="key-btn" data-key="8"><span class="key-num">8</span><span class="key-sub">TUV</span></button>
+                <button class="key-btn" data-key="9"><span class="key-num">9</span><span class="key-sub">WXYZ</span></button>
+                <button class="key-btn action-btn" data-key="clear"><span class="key-num">⌫</span></button>
+                <button class="key-btn" data-key="0"><span class="key-num">0</span><span class="key-sub">+</span></button>
+                <button class="key-btn enter-btn" data-key="enter"><span class="key-num">♥</span></button>
+            </div>
+        </section>
+    </div>
+
+        <!-- Error / Warning Modal (Wrong Passcode Session -->
+    <div class="modal-overlay" id="errorModalOverlay">
+        <div class="modal-card">
+            <div class="icon-heart" style="font-size: 3.5rem;">😡</div>
+            <h2 style="margin-top: 10px;">Seriously?</h2>
+            <p style="margin-bottom: 20px;">လစ်လိုက်တော့ဟျောင့်...</p>
+            <button class="btn-close" id="closeErrorModalBtn">OK</button>
+        </div>
+    </div>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
